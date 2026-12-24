@@ -1,0 +1,61 @@
+<!-- ===== 1. CARTE, à placer dans la grille des projets ===== -->
+<a class="card" href="#ebola" data-category="modelisation">
+  <span class="kicker">Épidémiologie mathématique</span>
+  <h3>Modélisation de la transmission du virus Ebola</h3>
+  <p>Modèle compartimental à sept classes (vaccination, quarantaine, décès), calcul du nombre de reproduction de base R₀ et analyse de sa sensibilité aux paramètres.</p>
+  <div class="tags"><span class="tag">Modèle compartimental</span><span class="tag">R₀</span><span class="tag">Analyse de sensibilité</span></div>
+</a>
+
+
+<!-- ===== 2. ARTICLE, à placer avec les autres projets ===== -->
+<article class="project" id="ebola" data-category="modelisation" style="margin-top:40px">
+  <span class="kicker" style="font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:600">Épidémiologie mathématique</span>
+  <h2>Modélisation de la dynamique de transmission du virus Ebola</h2>
+  <div class="meta">
+    <span>Projet de groupe | Master Statistique Appliquée aux Vivants, CIPMA</span>
+    <span>2024-2025</span>
+    <span>MATLAB | LaTeX</span>
+  </div>
+
+  <h3>Le problème</h3>
+  <p>Les épidémies d'Ebola ont une létalité pouvant atteindre 90 %. Pour guider les décisions de santé publique, il faut savoir quelles mesures réduisent le plus la transmission. Nous avons construit un modèle déterministe qui intègre trois leviers : la vaccination, la mise en quarantaine des infectieux et la mortalité liée à la maladie.</p>
+
+  <h3>Le modèle</h3>
+  <p>La population est répartie en sept compartiments : susceptibles (S), vaccinés (V), exposés (E), infectieux (I), en quarantaine (Q), rétablis (R) et décédés (D). Elle est dynamique, avec des naissances (Λ) et une mortalité naturelle (µ), et l'immunité n'est pas définitive : vaccinés et rétablis peuvent redevenir susceptibles.</p>
+
+  <figure>
+    <img src="images/ebola-modele-compartimental.png" alt="Schéma du modèle compartimental S, V, E, I, Q, R, D" style="display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px">
+    <figcaption>Modèle compartimental SEIR avec vaccination et quarantaine. θ : vaccination, ω : perte d'immunité vaccinale, τ : efficacité du vaccin, λ : force d'infection, α : incubation, γ et η : guérison, ρ : quarantaine, δ : mortalité liée à Ebola, σ : perte d'immunité après guérison.</figcaption>
+  </figure>
+
+  <h3>Nombre de reproduction de base</h3>
+  <p>Nous avons calculé R₀ par la méthode de la matrice de la prochaine génération, au point d'équilibre sans maladie :</p>
+  <p style="text-align:center"><strong>R₀ = β / (γ + ρ + δ + µ) · α / (α + µ) · [(µ + ω) + (1 − τ)θ] / (µ + ω + θ)</strong></p>
+  <p>Le premier facteur est la transmission pendant la période infectieuse, le deuxième la part des exposés qui survivent à l'incubation, le troisième la part de la population qui reste réellement susceptible à l'équilibre, compte tenu de la vaccination. Avec notre jeu de paramètres (β = 2,568 × 10⁻⁷, τ = 0,5, ω = 0,5), R₀ vaut environ 2,0 × 10⁻⁷, donc très inférieur à 1 : l'équilibre sans maladie est localement asymptotiquement stable.</p>
+
+  <h3>Sensibilité de R₀</h3>
+  <p>Nous avons calculé l'indice de sensibilité normalisé de R₀ à chaque paramètre p, c'est-à-dire (∂R₀/∂p) · (p/R₀). Il donne la variation relative de R₀ pour une variation relative de p.</p>
+
+  <figure>
+    <img src="images/ebola-sensibilite-r0.png" alt="Indices de sensibilité normalisés de R0 par paramètre" style="display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px">
+    <figcaption>Indices de sensibilité normalisés de R₀. En rouge, les paramètres qui augmentent R₀ ; en noir, ceux qui le diminuent.</figcaption>
+  </figure>
+
+  <ul class="plain">
+    <li><strong>Le taux de transmission β domine</strong> (indice +1) : R₀ lui est proportionnel. Réduire les contacts à risque est le levier le plus efficace.</li>
+    <li><strong>La mortalité δ réduit R₀</strong> (−0,81), parce qu'un infectieux qui meurt vite transmet moins longtemps. Ce n'est évidemment pas un levier souhaitable.</li>
+    <li><strong>La vaccination a un effet modéré.</strong> Le taux de vaccination θ (−0,07) et l'efficacité τ (−0,09) diminuent R₀, tandis que la perte d'immunité vaccinale ω l'augmente (+0,07).</li>
+    <li><strong>Quarantaine et guérison</strong> (ρ : −0,06, γ : −0,10) ralentissent la propagation sans suffire seules.</li>
+  </ul>
+
+  <div class="callout">
+Une erreur de simplification de R₀ faisait apparaître la vaccination comme un facteur qui augmente R₀. Le recalcul à partir de la matrice de la prochaine génération a corrigé le signe de θ et de ω, et nous a rappelé de vérifier chaque indice de sensibilité par rapport à son interprétation biologique.</div>
+
+  <h3>Limites</h3>
+  <p>Les simulations, réalisées sous MATLAB, reposent sur des conditions initiales fixées par hypothèse et des paramètres tirés de la littérature, pas sur des données observées d'une épidémie. Le modèle est déterministe et sans structure spatiale ; la sensibilité est locale, mesurée autour d'un jeu de paramètres. Une analyse globale (Sobol, Morris) et l'ajustement à des données réelles seraient les suites naturelles.</p>
+
+  <h3>Outils</h3>
+  <div class="tags">
+    <span class="tag">Équations différentielles</span><span class="tag">Matrice de la prochaine génération</span><span class="tag">Analyse de sensibilité</span><span class="tag">MATLAB</span><span class="tag">LaTeX</span>
+  </div>
+</article>
