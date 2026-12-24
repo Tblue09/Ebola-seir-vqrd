@@ -8,6 +8,6 @@ Sur des données simulées, nous avons :
 - Calculer le nombre de reproduction de base $R_0$ par la matrice de prochaine génération (calcul symbolique);
 - effectuer une analyse de sensibilité de R0 pour étudier l'évolution de $R_0$ selon le taux de vaccination
 
-Le taux de transmission β est fixé pour obtenir R0 = 1,83 sans vaccination, valeur estimée pour l'épidémie du Congo en 1995 (Chowell et al., 2004).
+Le taux de transmission β est fixé pour obtenir $R_0$ = 1,83 sans vaccination, valeur estimée pour l'épidémie du Congo en 1995 (Chowell et al., 2004).
 
 Nécessite MATLAB et la Symbolic Math Toolbox.
